@@ -1,1 +1,0 @@
-# KANTIN-BOS-ANDHY
