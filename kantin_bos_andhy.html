@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kantin Bos Andhy</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f6f8;color:#222}
+    header{background:#183b2b;color:white;text-align:center;padding:28px 16px}
+    header h1{margin:0 0 8px;font-size:clamp(25px,5vw,36px)}header p{margin:0;color:#d9eadf}
+    main{max-width:900px;margin:25px auto;padding:0 15px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    section{background:white;padding:20px;border-radius:14px;box-shadow:0 3px 14px #0000000d}
+    h2{margin-top:0;color:#183b2b;font-size:21px}.field{margin-bottom:16px}
+    label{display:block;font-weight:bold;margin-bottom:7px}input,select{width:100%;padding:11px;border:1px solid #ccd3ce;border-radius:8px;font-size:16px}
+    .menu-item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
+    .menu-item:last-child{border:0}.price{font-weight:bold;color:#23643f;white-space:nowrap}
+    button{border:0;border-radius:8px;padding:12px 16px;background:#23643f;color:white;font-weight:bold;font-size:15px;cursor:pointer}
+    button:hover{background:#194d30}.secondary{background:#68756d}.danger{background:#a33a3a}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{flex:1}
+    .cart-row{padding:11px 0;border-bottom:1px solid #eee}.cart-top{display:flex;justify-content:space-between;gap:8px}
+    .muted{color:#68736c;font-size:13px}.total{font-size:20px;font-weight:bold;display:flex;justify-content:space-between;margin:18px 0}
+    #receipt{display:none;grid-column:1/-1}.receipt-line{display:flex;justify-content:space-between;gap:12px;padding:7px 0}
+    .thanks{text-align:center;color:#23643f;font-weight:bold;margin-top:18px}
+    .empty{color:#778078;text-align:center;padding:20px 0}
+    @media(max-width:680px){main{grid-template-columns:1fr}#receipt{grid-column:auto}}
+    @media print{body{background:white}header,main>section:not(#receipt),#receipt button{display:none!important}main{display:block;margin:0}#receipt{display:block!important;box-shadow:none}}
+  </style>
+</head>
+<body>
+<header>
+  <h1>KANTIN BOS ANDHY</h1>
+  <p>Selamat datang! Silakan pilih menu favoritmu.</p>
+</header>
+
+<main>
+  <section>
+    <h2>Daftar Menu</h2>
+    <div class="menu-item"><span>1. Pangsit Jakarta</span><span class="price">Rp12.000</span></div>
+    <div class="menu-item"><span>2. Mie Ayam</span><span class="price">Rp12.000</span></div>
+    <div class="menu-item"><span>3. Mie Chili Oil</span><span class="price">Rp12.000</span></div>
+    <div class="menu-item"><span>4. Pentol</span><span class="price">Rp1.000</span></div>
+    <div class="menu-item"><span>5. Ceker</span><span class="price">Rp3.000</span></div>
+    <div class="menu-item"><span>6. Wonton</span><span class="price">Rp1.500</span></div>
+  </section>
+
+  <section>
+    <h2>Pesan Sekarang</h2>
+    <div class="field"><label for="buyer">Nama pembeli</label><input id="buyer" type="text" placeholder="Masukkan nama pembeli"></div>
+    <div class="field"><label for="menu">Pilih menu</label>
+      <select id="menu">
+        <option value="">-- Pilih menu --</option>
+        <option value="1">Pangsit Jakarta — Rp12.000</option>
+        <option value="2">Mie Ayam — Rp12.000</option>
+        <option value="3">Mie Chili Oil — Rp12.000</option>
+        <option value="4">Pentol — Rp1.000</option>
+        <option value="5">Ceker — Rp3.000</option>
+        <option value="6">Wonton — Rp1.500</option>
+      </select>
+    </div>
+    <div class="field"><label for="qty">Jumlah beli</label><input id="qty" type="number" min="1" step="1" value="1"></div>
+    <button id="add">Tambah ke Keranjang</button>
+    <h2 style="margin-top:24px">Keranjang</h2>
+    <div id="cart"><p class="empty">Belum ada pesanan.</p></div>
+    <div class="total"><span>Total</span><span id="total">Rp0</span></div>
+    <div class="field"><label for="payment">Uang bayar (Rp)</label><input id="payment" type="number" min="0" placeholder="Masukkan uang pembayaran"></div>
+    <button id="checkout" style="width:100%">Buat Struk Pembelian</button>
+    <p class="muted">Pastikan pesanan dan jumlah pembayaran sudah benar.</p>
+  </section>
+
+  <section id="receipt">
+    <h2 style="text-align:center">STRUK PEMBELIAN</h2>
+    <div class="receipt-line"><strong>Nama Pembeli</strong><span id="r-name"></span></div>
+    <hr>
+    <div id="r-items"></div>
+    <hr>
+    <div class="receipt-line"><strong>Total Belanja</strong><strong id="r-total"></strong></div>
+    <div class="receipt-line"><span>Uang Bayar</span><span id="r-payment"></span></div>
+    <div class="receipt-line"><strong>Kembalian</strong><strong id="r-change"></strong></div>
+    <p class="thanks">KAMSIA — SELAMAT MENIKMATI!</p>
+    <div class="actions">
+      <button id="print">Cetak Struk</button>
+      <button id="reset" class="secondary">Pesanan Baru</button>
+    </div>
+  </section>
+</main>
+
+<script>
+  const menus = {
+    1:{name:"Pangsit Jakarta",price:12000},
+    2:{name:"Mie Ayam",price:12000},
+    3:{name:"Mie Chili Oil",price:12000},
+    4:{name:"Pentol",price:1000},
+    5:{name:"Ceker",price:3000},
+    6:{name:"Wonton",price:1500}
+  };
+  let cart = [];
+  const rupiah = n => "Rp" + n.toLocaleString("id-ID");
+
+  function renderCart(){
+    const el=document.getElementById("cart");
+    const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+    document.getElementById("total").textContent=rupiah(total);
+    if(!cart.length){el.innerHTML='<p class="empty">Belum ada pesanan.</p>';return;}
+    el.innerHTML=cart.map((item,i)=>`
+      <div class="cart-row">
+        <div class="cart-top"><strong>${item.name}</strong><strong>${rupiah(item.price*item.qty)}</strong></div>
+        <div class="cart-top muted"><span>${rupiah(item.price)} × ${item.qty}</span>
+        <button class="danger" style="padding:5px 9px;font-size:12px" onclick="removeItem(${i})">Hapus</button></div>
+      </div>`).join("");
+  }
+  function removeItem(i){cart.splice(i,1);renderCart();}
+
+  document.getElementById("add").addEventListener("click",()=>{
+    const choice=document.getElementById("menu").value;
+    const qty=Number(document.getElementById("qty").value);
+    if(!choice){alert("Silakan pilih menu terlebih dahulu.");return;}
+    if(!Number.isInteger(qty)||qty<1){alert("Jumlah beli minimal 1.");return;}
+    const item=menus[choice];
+    const existing=cart.find(x=>x.name===item.name);
+    if(existing)existing.qty+=qty;
+    else cart.push({name:item.name,price:item.price,qty});
+    document.getElementById("menu").value="";
+    document.getElementById("qty").value=1;
+    document.getElementById("receipt").style.display="none";
+    renderCart();
+  });
+
+  document.getElementById("checkout").addEventListener("click",()=>{
+    const name=document.getElementById("buyer").value.trim();
+    const payment=Number(document.getElementById("payment").value);
+    const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+    if(!name){alert("Nama pembeli harus diisi.");return;}
+    if(!cart.length){alert("Keranjang masih kosong.");return;}
+    if(document.getElementById("payment").value===""||!Number.isFinite(payment)||payment<total){
+      alert("Uang pembayaran tidak cukup. Total belanja: "+rupiah(total));return;
+    }
+    document.getElementById("r-name").textContent=name;
+    document.getElementById("r-items").innerHTML=cart.map(item=>
+      `<div class="receipt-line"><span>${item.name}<br><small>${rupiah(item.price)} × ${item.qty}</small></span><strong>${rupiah(item.price*item.qty)}</strong></div>`
+    ).join("");
+    document.getElementById("r-total").textContent=rupiah(total);
+    document.getElementById("r-payment").textContent=rupiah(payment);
+    document.getElementById("r-change").textContent=rupiah(payment-total);
+    document.getElementById("receipt").style.display="block";
+    document.getElementById("receipt").scrollIntoView({behavior:"smooth"});
+  });
+  document.getElementById("print").addEventListener("click",()=>window.print());
+  document.getElementById("reset").addEventListener("click",()=>{
+    cart=[];document.getElementById("buyer").value="";document.getElementById("payment").value="";
+    document.getElementById("receipt").style.display="none";renderCart();window.scrollTo({top:0,behavior:"smooth"});
+  });
+  renderCart();
+</script>
+</body>
+</html>
