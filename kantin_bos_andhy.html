@@ -1,155 +1,29 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kantin Bos Andhy</title>
-  <style>
-    *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f6f8;color:#222}
-    header{background:#183b2b;color:white;text-align:center;padding:28px 16px}
-    header h1{margin:0 0 8px;font-size:clamp(25px,5vw,36px)}header p{margin:0;color:#d9eadf}
-    main{max-width:900px;margin:25px auto;padding:0 15px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    section{background:white;padding:20px;border-radius:14px;box-shadow:0 3px 14px #0000000d}
-    h2{margin-top:0;color:#183b2b;font-size:21px}.field{margin-bottom:16px}
-    label{display:block;font-weight:bold;margin-bottom:7px}input,select{width:100%;padding:11px;border:1px solid #ccd3ce;border-radius:8px;font-size:16px}
-    .menu-item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
-    .menu-item:last-child{border:0}.price{font-weight:bold;color:#23643f;white-space:nowrap}
-    button{border:0;border-radius:8px;padding:12px 16px;background:#23643f;color:white;font-weight:bold;font-size:15px;cursor:pointer}
-    button:hover{background:#194d30}.secondary{background:#68756d}.danger{background:#a33a3a}
-    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{flex:1}
-    .cart-row{padding:11px 0;border-bottom:1px solid #eee}.cart-top{display:flex;justify-content:space-between;gap:8px}
-    .muted{color:#68736c;font-size:13px}.total{font-size:20px;font-weight:bold;display:flex;justify-content:space-between;margin:18px 0}
-    #receipt{display:none;grid-column:1/-1}.receipt-line{display:flex;justify-content:space-between;gap:12px;padding:7px 0}
-    .thanks{text-align:center;color:#23643f;font-weight:bold;margin-top:18px}
-    .empty{color:#778078;text-align:center;padding:20px 0}
-    @media(max-width:680px){main{grid-template-columns:1fr}#receipt{grid-column:auto}}
-    @media print{body{background:white}header,main>section:not(#receipt),#receipt button{display:none!important}main{display:block;margin:0}#receipt{display:block!important;box-shadow:none}}
-  </style>
-</head>
-<body>
-<header>
-  <h1>KANTIN BOS ANDHY</h1>
-  <p>Selamat datang! Silakan pilih menu favoritmu.</p>
-</header>
-
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kantin Bos Andhy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f3;color:#202820;font-family:Arial,sans-serif}header{background:#1d5738;color:white;text-align:center;padding:26px}main{max-width:950px;margin:22px auto;padding:0 14px;display:grid;grid-template-columns:1fr 1fr;gap:16px}section{background:white;padding:20px;border-radius:13px;box-shadow:0 3px 12px #0001}h2,h3{color:#1d5738}h2{margin-top:0}label{display:block;font-weight:bold;margin:12px 0 6px}input,select{width:100%;padding:11px;border:1px solid #cbd6cd;border-radius:8px;font-size:15px}.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e8eee9}button{background:#28764b;color:white;border:0;border-radius:8px;padding:11px 14px;font-weight:bold;cursor:pointer}.full{width:100%;margin-top:12px}.remove{background:#a43b3b;padding:6px}.muted{color:#68756c;font-size:13px}.total{display:flex;justify-content:space-between;font-size:19px;font-weight:bold;margin:16px 0}.box{background:#f4f8f5;border:1px solid #e0eae2;border-radius:9px;padding:13px;margin-top:10px}.result{display:flex;justify-content:space-between;padding:6px 0;gap:10px}#recommendations,#receipt{grid-column:1/-1}#receipt{display:none}.thanks{text-align:center;color:#1d5738;font-weight:bold}.actions{display:flex;gap:8px}.actions button{flex:1}.secondary{background:#68756c}@media(max-width:700px){main{grid-template-columns:1fr}#recommendations,#receipt{grid-column:auto}}@media print{header,main>section:not(#receipt),#receipt .actions{display:none!important}#receipt{display:block!important;box-shadow:none}main{display:block}}
+</style></head><body>
+<header><h1>KANTIN BOS ANDHY</h1><p>Aplikasi Kasir &amp; Pemesanan</p></header>
 <main>
-  <section>
-    <h2>Daftar Menu</h2>
-    <div class="menu-item"><span>1. Pangsit Jakarta</span><span class="price">Rp12.000</span></div>
-    <div class="menu-item"><span>2. Mie Ayam</span><span class="price">Rp12.000</span></div>
-    <div class="menu-item"><span>3. Mie Chili Oil</span><span class="price">Rp12.000</span></div>
-    <div class="menu-item"><span>4. Pentol</span><span class="price">Rp1.000</span></div>
-    <div class="menu-item"><span>5. Ceker</span><span class="price">Rp3.000</span></div>
-    <div class="menu-item"><span>6. Wonton</span><span class="price">Rp1.500</span></div>
-  </section>
-
-  <section>
-    <h2>Pesan Sekarang</h2>
-    <div class="field"><label for="buyer">Nama pembeli</label><input id="buyer" type="text" placeholder="Masukkan nama pembeli"></div>
-    <div class="field"><label for="menu">Pilih menu</label>
-      <select id="menu">
-        <option value="">-- Pilih menu --</option>
-        <option value="1">Pangsit Jakarta — Rp12.000</option>
-        <option value="2">Mie Ayam — Rp12.000</option>
-        <option value="3">Mie Chili Oil — Rp12.000</option>
-        <option value="4">Pentol — Rp1.000</option>
-        <option value="5">Ceker — Rp3.000</option>
-        <option value="6">Wonton — Rp1.500</option>
-      </select>
-    </div>
-    <div class="field"><label for="qty">Jumlah beli</label><input id="qty" type="number" min="1" step="1" value="1"></div>
-    <button id="add">Tambah ke Keranjang</button>
-    <h2 style="margin-top:24px">Keranjang</h2>
-    <div id="cart"><p class="empty">Belum ada pesanan.</p></div>
-    <div class="total"><span>Total</span><span id="total">Rp0</span></div>
-    <div class="field"><label for="payment">Uang bayar (Rp)</label><input id="payment" type="number" min="0" placeholder="Masukkan uang pembayaran"></div>
-    <button id="checkout" style="width:100%">Buat Struk Pembelian</button>
-    <p class="muted">Pastikan pesanan dan jumlah pembayaran sudah benar.</p>
-  </section>
-
-  <section id="receipt">
-    <h2 style="text-align:center">STRUK PEMBELIAN</h2>
-    <div class="receipt-line"><strong>Nama Pembeli</strong><span id="r-name"></span></div>
-    <hr>
-    <div id="r-items"></div>
-    <hr>
-    <div class="receipt-line"><strong>Total Belanja</strong><strong id="r-total"></strong></div>
-    <div class="receipt-line"><span>Uang Bayar</span><span id="r-payment"></span></div>
-    <div class="receipt-line"><strong>Kembalian</strong><strong id="r-change"></strong></div>
-    <p class="thanks">KAMSIA — SELAMAT MENIKMATI!</p>
-    <div class="actions">
-      <button id="print">Cetak Struk</button>
-      <button id="reset" class="secondary">Pesanan Baru</button>
-    </div>
-  </section>
+<section><h2>Daftar Menu</h2><div id="menuList"></div></section>
+<section><h2>Input Pesanan</h2><label>Nama pembeli</label><input id="buyer" placeholder="Masukkan nama pembeli">
+<label>Pilih menu</label><select id="choice"><option value="">-- Pilih menu --</option><option value="1">Pangsit Jakarta — Rp12.000</option><option value="2">Mie Ayam — Rp12.000</option><option value="3">Mie Chili Oil — Rp12.000</option><option value="4">Pentol — Rp1.000</option><option value="5">Ceker — Rp3.000</option><option value="6">Wonton — Rp1.500</option></select>
+<label>Jumlah beli</label><input id="qty" type="number" min="1" value="1"><button class="full" id="add">Tambah ke Keranjang</button>
+<h3>Keranjang</h3><div id="cart">Keranjang masih kosong.</div><div class="total"><span>Total</span><span id="total">Rp0</span></div><button class="full" id="checkout">Selesai &amp; Buat Struk</button></section>
+<section id="recommendations"><h2>Rekomendasi Budget — Greedy &amp; Dynamic Programming</h2><label>Budget uang saku (Rp)</label><input id="budget" type="number" min="1000" placeholder="Contoh: 25000"><button class="full" id="calc">Hitung Rekomendasi</button><div id="results"></div><p class="muted">Greedy mendahulukan menu termahal dan jumlahnya boleh lebih dari satu. Dynamic Programming memakai 0/1 Knapsack, sehingga setiap jenis menu hanya dapat dipilih satu kali.</p></section>
+<section id="receipt"><h2 style="text-align:center">STRUK PEMBELIAN<br>KANTIN BOS ANDHY</h2><div class="row"><b>Nama Pembeli</b><span id="rname"></span></div><div id="ritems"></div><div class="row"><b>Total Belanja</b><b id="rtotal"></b></div><label>Uang bayar (Rp)</label><input id="payment" type="number" min="0" placeholder="Masukkan uang bayar"><button class="full" id="pay">Proses Pembayaran</button><div id="payresult"></div><div class="actions" id="receiptActions" style="display:none"><button id="print">Cetak Struk</button><button class="secondary" id="reset">Pesanan Baru</button></div></section>
 </main>
-
 <script>
-  const menus = {
-    1:{name:"Pangsit Jakarta",price:12000},
-    2:{name:"Mie Ayam",price:12000},
-    3:{name:"Mie Chili Oil",price:12000},
-    4:{name:"Pentol",price:1000},
-    5:{name:"Ceker",price:3000},
-    6:{name:"Wonton",price:1500}
-  };
-  let cart = [];
-  const rupiah = n => "Rp" + n.toLocaleString("id-ID");
-
-  function renderCart(){
-    const el=document.getElementById("cart");
-    const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
-    document.getElementById("total").textContent=rupiah(total);
-    if(!cart.length){el.innerHTML='<p class="empty">Belum ada pesanan.</p>';return;}
-    el.innerHTML=cart.map((item,i)=>`
-      <div class="cart-row">
-        <div class="cart-top"><strong>${item.name}</strong><strong>${rupiah(item.price*item.qty)}</strong></div>
-        <div class="cart-top muted"><span>${rupiah(item.price)} × ${item.qty}</span>
-        <button class="danger" style="padding:5px 9px;font-size:12px" onclick="removeItem(${i})">Hapus</button></div>
-      </div>`).join("");
-  }
-  function removeItem(i){cart.splice(i,1);renderCart();}
-
-  document.getElementById("add").addEventListener("click",()=>{
-    const choice=document.getElementById("menu").value;
-    const qty=Number(document.getElementById("qty").value);
-    if(!choice){alert("Silakan pilih menu terlebih dahulu.");return;}
-    if(!Number.isInteger(qty)||qty<1){alert("Jumlah beli minimal 1.");return;}
-    const item=menus[choice];
-    const existing=cart.find(x=>x.name===item.name);
-    if(existing)existing.qty+=qty;
-    else cart.push({name:item.name,price:item.price,qty});
-    document.getElementById("menu").value="";
-    document.getElementById("qty").value=1;
-    document.getElementById("receipt").style.display="none";
-    renderCart();
-  });
-
-  document.getElementById("checkout").addEventListener("click",()=>{
-    const name=document.getElementById("buyer").value.trim();
-    const payment=Number(document.getElementById("payment").value);
-    const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
-    if(!name){alert("Nama pembeli harus diisi.");return;}
-    if(!cart.length){alert("Keranjang masih kosong.");return;}
-    if(document.getElementById("payment").value===""||!Number.isFinite(payment)||payment<total){
-      alert("Uang pembayaran tidak cukup. Total belanja: "+rupiah(total));return;
-    }
-    document.getElementById("r-name").textContent=name;
-    document.getElementById("r-items").innerHTML=cart.map(item=>
-      `<div class="receipt-line"><span>${item.name}<br><small>${rupiah(item.price)} × ${item.qty}</small></span><strong>${rupiah(item.price*item.qty)}</strong></div>`
-    ).join("");
-    document.getElementById("r-total").textContent=rupiah(total);
-    document.getElementById("r-payment").textContent=rupiah(payment);
-    document.getElementById("r-change").textContent=rupiah(payment-total);
-    document.getElementById("receipt").style.display="block";
-    document.getElementById("receipt").scrollIntoView({behavior:"smooth"});
-  });
-  document.getElementById("print").addEventListener("click",()=>window.print());
-  document.getElementById("reset").addEventListener("click",()=>{
-    cart=[];document.getElementById("buyer").value="";document.getElementById("payment").value="";
-    document.getElementById("receipt").style.display="none";renderCart();window.scrollTo({top:0,behavior:"smooth"});
-  });
-  renderCart();
-</script>
-</body>
-</html>
+const MENU=[{id:1,nama:"Pangsit Jakarta",harga:12000},{id:2,nama:"Mie Ayam",harga:12000},{id:3,nama:"Mie Chili Oil",harga:12000},{id:4,nama:"Pentol",harga:1000},{id:5,nama:"Ceker",harga:3000},{id:6,nama:"Wonton",harga:1500}];
+let cart=[];const rp=n=>"Rp"+n.toLocaleString("id-ID");const total=()=>cart.reduce((s,x)=>s+x.harga*x.jumlah,0);
+document.getElementById("menuList").innerHTML=MENU.map(x=>`<div class="row"><span>${x.id}. ${x.nama}</span><b>${rp(x.harga)}</b></div>`).join("");
+function render(){document.getElementById("cart").innerHTML=cart.length?cart.map((x,i)=>`<div class="row"><span>${x.nama} × ${x.jumlah}<br><small>${rp(x.harga*x.jumlah)}</small></span><button class="remove" onclick="hapus(${i})">Hapus</button></div>`).join(""):"Keranjang masih kosong.";document.getElementById("total").textContent=rp(total())}
+function hapus(i){cart.splice(i,1);render()}
+document.getElementById("add").onclick=()=>{let id=+document.getElementById("choice").value,q=+document.getElementById("qty").value,x=MENU.find(m=>m.id===id);if(!x)return alert("Pilih menu terlebih dahulu.");if(!Number.isInteger(q)||q<1)return alert("Jumlah harus lebih dari 0.");let old=cart.find(m=>m.id===id);if(old)old.jumlah+=q;else cart.push({...x,jumlah:q});document.getElementById("choice").value="";document.getElementById("qty").value=1;render()};
+function greedy(b){let s=b,out=[];[...MENU].sort((a,b)=>b.harga-a.harga).forEach(x=>{let q=Math.floor(s/x.harga);if(q>0){out.push({nama:x.nama,q,harga:x.harga});s-=q*x.harga}});return{out,s,total:b-s}}
+function dpSolve(b){let cap=Math.floor(b/500),n=MENU.length,d=Array.from({length:n+1},()=>Array(cap+1).fill(0));for(let i=1;i<=n;i++){let w0=MENU[i-1].harga/500,v=MENU[i-1].harga;for(let w=0;w<=cap;w++)d[i][w]=w0<=w?Math.max(d[i-1][w],d[i-1][w-w0]+v):d[i-1][w]}let w=cap,out=[];for(let i=n;i>0;i--)if(d[i][w]!==d[i-1][w]){out.push(MENU[i-1]);w-=MENU[i-1].harga/500}return{out:out.reverse(),total:d[n][cap]}}
+document.getElementById("calc").onclick=()=>{let raw=document.getElementById("budget").value,b=Number(raw);if(raw===""||!Number.isInteger(b)||b<1000)return alert("Budget minimal Rp1.000.");let g=greedy(b),d=dpSolve(b);document.getElementById("results").innerHTML=`<div class="box"><h3>Hasil Greedy</h3>${g.out.map(x=>`<div class="result"><span>${x.nama} × ${x.q}</span><b>${rp(x.harga*x.q)}</b></div>`).join("")}<hr><b>Total: ${rp(g.total)}</b><p>Sisa uang: ${rp(g.s)}</p></div><div class="box"><h3>Hasil Dynamic Programming (0/1)</h3>${d.out.map(x=>`<div class="result"><span>${x.nama} × 1</span><b>${rp(x.harga)}</b></div>`).join("")}<hr><b>Total: ${rp(d.total)}</b><p>Sisa uang: ${rp(b-d.total)}</p></div>`};
+document.getElementById("checkout").onclick=()=>{if(!cart.length)return alert("Keranjang masih kosong.");document.getElementById("rname").textContent=document.getElementById("buyer").value.trim()||"Pelanggan";document.getElementById("ritems").innerHTML=cart.map(x=>`<div class="row"><span>${x.nama} × ${x.jumlah}</span><b>${rp(x.harga*x.jumlah)}</b></div>`).join("");document.getElementById("rtotal").textContent=rp(total());document.getElementById("payresult").innerHTML="";document.getElementById("receiptActions").style.display="none";document.getElementById("receipt").style.display="block";document.getElementById("receipt").scrollIntoView({behavior:"smooth"})};
+document.getElementById("pay").onclick=()=>{let raw=document.getElementById("payment").value,b=Number(raw);if(raw===""||!Number.isFinite(b)||b<0)return alert("Masukkan uang bayar yang valid.");if(b<total()){document.getElementById("payresult").innerHTML=`<p style="color:#a33">Uang kurang ${rp(total()-b)}. Silakan bayar lagi.</p>`;return}document.getElementById("payresult").innerHTML=`<div class="row"><b>Uang Bayar</b><span>${rp(b)}</span></div><div class="row"><b>Kembalian</b><b>${rp(b-total())}</b></div><p class="thanks">KAMSIA — SELAMAT MENIKMATI!</p>`;document.getElementById("receiptActions").style.display="flex"};
+document.getElementById("print").onclick=()=>window.print();document.getElementById("reset").onclick=()=>{cart=[];document.getElementById("buyer").value="";document.getElementById("payment").value="";document.getElementById("receipt").style.display="none";render();window.scrollTo({top:0,behavior:"smooth"})};render();
+</script></body></html>
